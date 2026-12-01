@@ -3,7 +3,6 @@ import { db, currentUser } from "@/lib/db";
 import { createMeeting2 } from "../actions5";
 import PushButton from "@/components/PushButton";
 import OtherSelect from "@/components/OtherSelect";
-import DurationField from "@/components/DurationField";
 import SchedulePicker from "@/components/SchedulePicker";
 import { MEETING_KINDS, safeTz, localTime } from "@/lib/schedule";
 export const dynamic = "force-dynamic";
