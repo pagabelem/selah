@@ -91,6 +91,7 @@ model JournalEntry {
   interpretation   String?
   aiInterpretation String?
   verses           String[]
+  fastDayId String?
   status           EntryStatus @default(A_PRIER)
   fulfilledAt      DateTime?
   testimony        String?
@@ -110,6 +111,7 @@ model Promise {
   receivedAt  DateTime      @default(now())
   verse       String?
   context     String?
+  fastDayId String?
   status      PromiseStatus @default(RECUE)
   fulfilledAt DateTime?
   testimony   String?
@@ -171,7 +173,9 @@ model Meeting {
   title      String
   kind       String     @default("culte")
   place      String?
+  seriesId String?   
   startsAt   DateTime
+  @@index([seriesId])
   endsAt     DateTime?
   recurrence String?
   notes      String?
@@ -293,6 +297,10 @@ model Fast {
   startDate DateTime
   endDate   DateTime
   notes     String?
+  theme String?
+  frame String?
+  summary String?
+  days FastDay[]
 }
 
 model Embedding {
@@ -330,4 +338,28 @@ model DayTask {
   createdAt   DateTime  @default(now())
 
   @@index([userId, date])
+}
+
+
+
+
+
+
+model FastDay {
+  id String @id @default(cuid())
+  fastId String
+  fast Fast @relation(fields: [fastId], references: [id], onDelete: Cascade)
+  date DateTime @db.Date
+  passage String?
+  prophecy String?
+  promise String?
+  discernment String?
+  revelation String?
+  interpretation String?
+  dream String?
+  observation String?
+  prayerMinutes Int?
+  energy Int?
+  updatedAt DateTime @updatedAt
+  @@unique([fastId, date])
 }
