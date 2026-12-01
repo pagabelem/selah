@@ -4,6 +4,7 @@ import { createMeeting2 } from "../actions5";
 import PushButton from "@/components/PushButton";
 import OtherSelect from "@/components/OtherSelect";
 import DurationField from "@/components/DurationField";
+import SchedulePicker from "@/components/SchedulePicker";
 import { MEETING_KINDS, safeTz, localTime } from "@/lib/schedule";
 export const dynamic = "force-dynamic";
 const WD: [string, string][] = [["1", "Lun"], ["2", "Mar"], ["3", "Mer"], ["4", "Jeu"], ["5", "Ven"], ["6", "Sam"], ["0", "Dim"]];
@@ -18,10 +19,8 @@ export default async function Agenda() {
         <p className="text-sm opacity-70 md:col-span-2">Ex. « chaque mardi de 18 h à 20 h pendant 3 mois » : fréquence « Chaque semaine », coche Mar, 18:00 → 20:00, « pendant 3 mois ». Les rappels (1 j, 2 h, 30 min avant) sont créés pour chaque séance.</p>
         <input name="title" required placeholder="Titre (ex. Méditation)" className="input" />
         <OtherSelect name="kind" options={MEETING_KINDS} />
-        <select name="freq" className="input"><option value="ONCE">Une seule fois</option><option value="WEEKLY">Chaque semaine (jours cochés)</option><option value="DAILY">Tous les jours</option><option value="MONTHLY">Chaque mois (même date)</option></select>
-        <DurationField />
-        <input name="date" type="date" required className="input" />
-        <div className="flex gap-2"><input name="time" type="time" required className="input" /><input name="endTime" type="time" className="input" /></div>
+       <SchedulePicker />
+<div className="grid grid-cols-2 gap-2"><div><label className="mb-1 block text-sm opacity-70">Heure de début</label><input name="time" type="time" required className="input" /></div><div><label className="mb-1 block text-sm opacity-70">Heure de fin</label><input name="endTime" type="time" className="input" /></div></div>
         <input name="place" placeholder="Lieu" className="input" />
         <div className="flex flex-wrap items-center gap-3 text-sm">{WD.map(([v, l]) => <label key={v} className="flex items-center gap-1"><input type="checkbox" name="days" value={v} />{l}</label>)}</div>
         <textarea name="notes" placeholder="Notes" className="input md:col-span-2" />

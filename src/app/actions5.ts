@@ -13,13 +13,7 @@ export async function createMeeting2(fd: FormData) {
   if (!title || !start || !time) return;
 const freq = s(fd, "freq") || "ONCE", dur = s(fd, "dur") || "1";
 let end = start;
-if (freq !== "ONCE") {
-  if (dur === "until") end = s(fd, "endDate") || start;
-  else if (dur === "custom") {
-    const n = Math.max(1, Math.min(Number(s(fd, "durN")) || 1, 1000)), unit = s(fd, "durUnit");
-    end = unit === "jours" ? addDays(start, n - 1) : unit === "semaines" ? addDays(start, n * 7 - 1) : unit === "ans" ? addDays(addMonths(start, n * 12), -1) : addDays(addMonths(start, n), -1);
-  } else end = addDays(addMonths(start, Number(dur) || 1), -1);
-}
+if (freq !== "ONCE") end = dur === "other" ? s(fd, "endDate") || start : addDays(addMonths(start, Number(dur) || 1), -1);
 if (end < start) return;
 
 let days = fd.getAll("days").map(Number);
