@@ -11,8 +11,18 @@ const redo = () => { revalidatePath("/agenda"); revalidatePath("/agenda/calendri
 export async function createMeeting2(fd: FormData) {
   const u = await currentUser(), tz = safeTz(u.timezone), start = s(fd, "date"), time = s(fd, "time"), endTime = s(fd, "endTime"), title = s(fd, "title");
   if (!title || !start || !time) return;
-  const freq = s(fd, "freq") || "ONCE", end = freq === "ONCE" ? start : addDays(addMonths(start, Number(s(fd, "months")) || 1), -1);
-  let days = fd.getAll("days").map(Number);
+const freq = s(fd, "freq") || "ONCE", dur = s(fd, "dur") || "1";
+let end = start;
+if (freq !== "ONCE") {
+  if (dur === "until") end = s(fd, "endDate") || start;
+  else if (dur === "custom") {
+    const n = Math.max(1, Math.min(Number(s(fd, "durN")) || 1, 1000)), unit = s(fd, "durUnit");
+    end = unit === "jours" ? addDays(start, n - 1) : unit === "semaines" ? addDays(start, n * 7 - 1) : unit === "ans" ? addDays(addMonths(start, n * 12), -1) : addDays(addMonths(start, n), -1);
+  } else end = addDays(addMonths(start, Number(dur) || 1), -1);
+}
+if (end < start) return;
+
+let days = fd.getAll("days").map(Number);
   if (freq === "WEEKLY" && !days.length) days = [new Date(start + "T00:00:00Z").getUTCDay()];
   const dates = occurrences(start, end, freq, days);
   if (!dates.length) return;

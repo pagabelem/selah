@@ -3,10 +3,10 @@ import { db, currentUser } from "@/lib/db";
 import { createMeeting2 } from "../actions5";
 import PushButton from "@/components/PushButton";
 import OtherSelect from "@/components/OtherSelect";
+import DurationField from "@/components/DurationField";
 import { MEETING_KINDS, safeTz, localTime } from "@/lib/schedule";
 export const dynamic = "force-dynamic";
 const WD: [string, string][] = [["1", "Lun"], ["2", "Mar"], ["3", "Mer"], ["4", "Jeu"], ["5", "Ven"], ["6", "Sam"], ["0", "Dim"]];
-const DUR: [number, string][] = [[1, "pendant 1 mois"], [2, "pendant 2 mois"], [3, "pendant 3 mois"], [6, "pendant 6 mois"], [12, "pendant 1 an"], [24, "pendant 2 ans"]];
 export default async function Agenda() {
   const u = await currentUser(), tz = safeTz(u.timezone);
   const list = await db.meeting.findMany({ where: { userId: u.id, startsAt: { gte: new Date() } }, orderBy: { startsAt: "asc" }, take: 40 });
@@ -19,7 +19,7 @@ export default async function Agenda() {
         <input name="title" required placeholder="Titre (ex. Méditation)" className="input" />
         <OtherSelect name="kind" options={MEETING_KINDS} />
         <select name="freq" className="input"><option value="ONCE">Une seule fois</option><option value="WEEKLY">Chaque semaine (jours cochés)</option><option value="DAILY">Tous les jours</option><option value="MONTHLY">Chaque mois (même date)</option></select>
-        <select name="months" className="input">{DUR.map(([n, l]) => <option key={n} value={n}>{l}</option>)}</select>
+        <DurationField />
         <input name="date" type="date" required className="input" />
         <div className="flex gap-2"><input name="time" type="time" required className="input" /><input name="endTime" type="time" className="input" /></div>
         <input name="place" placeholder="Lieu" className="input" />
