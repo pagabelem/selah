@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import { logout } from "@/app/login/actions";
+import Image from "next/image";
 import { Home, BookOpen, Sparkles, Plus, FolderKanban, CalendarDays, Target, Star, Bot, Clock, Compass, Search, Download, LogOut, Settings, Menu, X, Flame, Orbit, BookMarked, CalendarRange, User as UserIcon } from "lucide-react";
 
 const items = [
@@ -27,7 +28,11 @@ export default function Nav() {
       {/* Bureau : liste défilante + pied toujours visible */}
       <aside className="glass fixed bottom-4 left-4 top-4 hidden w-64 flex-col overflow-hidden p-6 hover:!transform-none md:flex">
         <div className="shrink-0">
-          <h1 className="gold-text font-serif text-4xl">Selah</h1>
+
+          <div className="flex items-center gap-3">
+  <Image src="/logo-mark.png" alt="Selah" width={56} height={56} priority className="rounded-2xl ring-1 ring-gold/40" />
+  <h1 className="gold-text font-serif text-4xl">Selah</h1>
+</div>
           <p className="mt-1 text-xs opacity-60">Mon journal de vie, de foi et de vision</p>
         </div>
         <nav className="mt-6 flex-1 space-y-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
@@ -56,8 +61,10 @@ export default function Nav() {
       {open && (
         <div className="fixed inset-0 z-[60] overflow-y-auto bg-night/95 p-6 backdrop-blur md:hidden" onClick={() => setOpen(false)}>
           <button className="absolute right-4 top-4 p-3" aria-label="Fermer"><X size={24} /></button>
-          <h1 className="gold-text mt-2 font-serif text-4xl">Selah</h1>
-          <nav className="mt-8 grid grid-cols-2 gap-3">
+<div className="mt-2 flex items-center gap-3">
+  <Image src="/logo-mark.png" alt="Selah" width={48} height={48} className="rounded-2xl ring-1 ring-gold/40" />
+  <h1 className="gold-text font-serif text-4xl">Selah</h1>
+</div>          <nav className="mt-8 grid grid-cols-2 gap-3">
             {items.map(({ href, label, Icon }) => (
               <Link key={href} href={href} className={`glass flex items-center gap-3 !rounded-2xl p-4 ${p === href ? "text-gold" : ""}`}>
                 <Icon size={18} /> {label}
