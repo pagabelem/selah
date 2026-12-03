@@ -16,8 +16,10 @@ export default async function Jeune() {
         <input name="theme" placeholder="Thématique (ex. Ouverture de portes)" className="input" />
         <OtherSelect name="kind" options={FAST_TYPES} placeholder="Type de jeûne" />
         <OtherSelect name="frame" options={FRAMES} placeholder="Cadre du jeûne (ex. Jeûne de l'association…)" />
-        <div className="flex items-center gap-2"><input name="start" type="date" required className="input" /><span>→</span><input name="end" type="date" required className="input" /></div>
-        <textarea name="goal" placeholder="Objectif du jeûne" className="input md:col-span-2" />
+<div className="grid min-w-0 grid-cols-2 gap-2">
+  <div className="min-w-0"><label className="mb-1 block text-sm opacity-70">Date de début</label><input name="start" type="date" required className="input min-w-0" /></div>
+  <div className="min-w-0"><label className="mb-1 block text-sm opacity-70">Date de fin</label><input name="end" type="date" required className="input min-w-0" /></div>
+</div>        <textarea name="goal" placeholder="Objectif du jeûne" className="input md:col-span-2" />
         <button className="btn md:col-span-2">Programmer le jeûne (60 jours max)</button>
       </form>
       <Carousel>{fasts.map((f) => {

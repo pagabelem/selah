@@ -42,3 +42,5 @@ select.input { color-scheme: dark; }
 .input option { background-color: #1E1B4B; color: #F7F3E8; }
 html.light select.input { color-scheme: light; }
 html.light .input option { background-color: #fff; color: #1E1B4B; }
+
+input[type="date"], input[type="time"], input[type="datetime-local"] { min-width: 0; max-width: 100%; }
