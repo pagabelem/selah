@@ -4,14 +4,17 @@ import { db, currentUser } from "@/lib/db";
 import { saveFastDay, updateFast, fastSummary } from "../../actions5";
 import OtherSelect from "@/components/OtherSelect";
 import DeleteButton from "@/components/DeleteButton";
+import { signedUrl } from "@/lib/storage";
+import { uploadPoster } from "../poster";
 import { FAST_TYPES, FRAMES, addDays, dstr, localDate, safeTz } from "@/lib/schedule";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
-const FIELDS: [string, string, boolean][] = [["passage", "Passage de méditation", false], ["prophecy", "Prophéties reçues", true], ["promise", "Promesse reçue (ajoutée à « Promesses »)", true], ["discernment", "Discernement", true], ["revelation", "Révélation", true], ["interpretation", "Interprétation", true], ["dream", "Rêve (ajouté à « Journal »)", true], ["observation", "Observations", true]];
+const FIELDS: [string, string, boolean][] = [["passage", "Passage de méditation", false], ["prayerSubjects", "Sujets de prière", true], ["prophecy", "Prophéties reçues", true], ["promise", "Promesse reçue (ajoutée à « Promesses »)", true], ["discernment", "Discernement", true], ["revelation", "Révélation", true], ["interpretation", "Interprétation", true], ["dream", "Rêve (ajouté à « Journal »)", true], ["observation", "Observations et prises de notes (enseignements)", true]];
 export default async function Fast({ params, searchParams }: { params: { id: string }; searchParams: { day?: string } }) {
   const u = await currentUser(), today = localDate(new Date(), safeTz(u.timezone));
   const f = await db.fast.findFirst({ where: { id: params.id, userId: u.id }, include: { days: true } });
   if (!f) notFound();
+  const poster = f.posterPath ? await signedUrl(f.posterPath) : null;
   const s = dstr(f.startDate), e = dstr(f.endDate), list: string[] = [];
   for (let d = s; d <= e && list.length < 60; d = addDays(d, 1)) list.push(d);
   const sel = list.includes(searchParams.day ?? "") ? searchParams.day! : list.includes(today) ? today : s;
@@ -24,7 +27,19 @@ export default async function Fast({ params, searchParams }: { params: { id: str
       <Link href="/jeune" className="text-sm text-gold">← Tous les jeûnes</Link>
       <p className="text-xs uppercase tracking-widest text-gold">{f.kind} · {f.frame ?? "—"}</p>
       <h2 className="gold-text font-serif text-5xl">{f.theme || "Jeûne"}</h2>
+      
       {f.intention && <p className="glass p-5 font-serif text-xl italic">Objectif : {f.intention}</p>}
+
+      {poster && <img src={poster} alt="Affiche du jeûne" className="max-h-96 rounded-2xl ring-1 ring-gold/40" />}
+      <form data-no-toast action={uploadPoster} className="flex flex-wrap items-center gap-3 text-sm">
+        <input type="hidden" name="id" value={f.id} />
+        <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required className="input !w-auto" />
+        <button className="text-gold">{poster ? "Changer l'affiche" : "Ajouter l'affiche du jeûne"}</button>
+      </form>
+      <a href={`/api/jeune/${f.id}/rapport`} className="btn inline-block">⬇ Télécharger le rapport (Word)</a>
+
+
+
       <div className="grid grid-cols-3 gap-4 text-center">{[[list.length, "jours"], [`${Math.round((prayer / 60) * 10) / 10} h`, "de prière notées"], [avg + "/5", "énergie moyenne"]].map(([n, l]) => <div key={l as string} className="glass p-4"><p className="gold-text font-serif text-4xl">{n}</p><p className="text-sm opacity-70">{l}</p></div>)}</div>
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2">{list.map((d, i) => (
         <Link key={d} href={`?day=${d}`} className={`glass !rounded-2xl shrink-0 px-4 py-2 text-center text-sm ${d === sel ? "ring-1 ring-gold text-gold" : ""}`}>J{i + 1}{filled.has(d) && " ✓"}<br /><span className="text-[10px] opacity-60">{d.slice(8)}/{d.slice(5, 7)}</span></Link>

@@ -73,7 +73,7 @@ export async function saveFastDay(fd: FormData) {
   const fast = await db.fast.findFirst({ where: { id: fastId, userId: u.id } });
   if (!fast) return;
   const f = (k: string) => s(fd, k) || null;
-  const data = { passage: f("passage"), prophecy: f("prophecy"), promise: f("promise"), discernment: f("discernment"), revelation: f("revelation"), interpretation: f("interpretation"), dream: f("dream"), observation: f("observation"), prayerMinutes: Number(s(fd, "prayerMinutes")) || null, energy: Number(s(fd, "energy")) || null };
+  const data = { passage: f("passage"), prophecy: f("prophecy"), promise: f("promise"), discernment: f("discernment"), revelation: f("revelation"), interpretation: f("interpretation"), dream: f("dream"), observation: f("observation"), prayerSubjects: f("prayerSubjects"),  prayerMinutes: Number(s(fd, "prayerMinutes")) || null, energy: Number(s(fd, "energy")) || null };
   const day = await db.fastDay.upsert({ where: { fastId_date: { fastId, date: utcDay(date) } }, update: data, create: { fastId, date: utcDay(date), ...data } });
   const at = new Date(utcDay(date).getTime() + 12 * 3600e3), ctx = `Jeûne « ${fast.theme || fast.kind} »`;
   if (data.dream) {

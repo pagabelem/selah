@@ -298,6 +298,7 @@ model Fast {
   endDate   DateTime
   notes     String?
   theme String?
+  posterPath String?
   frame String?
   summary String?
   days FastDay[]
@@ -358,6 +359,7 @@ model FastDay {
   interpretation String?
   dream String?
   observation String?
+  prayerSubjects String?
   prayerMinutes Int?
   energy Int?
   updatedAt DateTime @updatedAt
