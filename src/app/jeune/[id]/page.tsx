@@ -29,7 +29,7 @@ function SheetCard({ d, n, date, dreamId, promiseId }: { d: Record<string, strin
       <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-gold/25 to-transparent px-6 py-4">
         <h3 className="font-serif text-3xl">Jour {n} <span className="text-base opacity-60">· {date}</span></h3>
         <div className="flex gap-2 text-xs">
-          {d.prayerMinutes ? <span className="rounded-full bg-white/10 px-3 py-1">🙏 {d.prayerMinutes} min</span> : null}
+          {d.prayerMinutes ? <span className="rounded-full bg-white/10 px-3 py-1">🙏 {String(d.prayerMinutes)} min</span> : null}
           {d.energy ? <span className="rounded-full bg-white/10 px-3 py-1" title="Énergie du jour">{"●".repeat(Number(d.energy))}{"○".repeat(5 - Number(d.energy))}</span> : null}
         </div>
       </div>
