@@ -70,6 +70,7 @@ model User {
   words        DailyWord[]
   tags         Tag[]
   pushes       PushSubscription[]
+  resetTokens PasswordResetToken[]
   fasts        Fast[]
   embeddings   Embedding[]
   aiLogs       AiLog[]
@@ -364,4 +365,18 @@ model FastDay {
   energy Int?
   updatedAt DateTime @updatedAt
   @@unique([fastId, date])
+}
+
+
+
+
+model PasswordResetToken {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String @unique
+  expiresAt DateTime
+  usedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId])
 }

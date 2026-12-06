@@ -22,7 +22,7 @@ const items = [
 export default function Nav() {
   const p = usePathname();
   const [open, setOpen] = useState(false);
-  if (p === "/login") return null;
+  if (["/login", "/mot-de-passe", "/reinitialiser"].includes(p)) return null;
   return (
     <>
       {/* Bureau : liste défilante + pied toujours visible */}
